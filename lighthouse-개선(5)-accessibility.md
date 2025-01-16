@@ -34,9 +34,8 @@ lighthouse 접근성 점수는 모든 접근성 항목의 가중 평균으로, �
 
 - **메뉴 버튼: 페이지 리스트를 토글할 수 있는 버튼**
 
-|   |   |
-|---|---|
 |![image](https://github.com/user-attachments/assets/aba2a58e-716e-4ed0-abbe-8c849c8a67ad)|![image](https://github.com/user-attachments/assets/df0dd01d-8399-4620-9964-6199ed804ae6)|
+|---|---|
 
     
 이 메뉴 버튼을 클릭하면, 페이지 리스트를 확인할 수 있다.
@@ -89,9 +88,8 @@ lighthouse 접근성 점수는 모든 접근성 항목의 가중 평균으로, �
 
 - 공유 버튼
    
-|   |   |
-|---|---|
 |![image](https://github.com/user-attachments/assets/8fd97d0b-e31a-4a59-a43b-b197b8cdc46b)|![image](https://github.com/user-attachments/assets/9dcc32d8-e36c-4485-a1eb-c3cf92bf06df)|
+|---|---|
 
 공유 텍스트와 파란색 백그라운드의 대비가 지침에 어긋나서, 좀 더 대비가 확실하게 진한 파란색으로 변경하였다. 
  - tailwind 기준 bg-blue-400 에서 bg-blue-600으로, hover 시에는 bg-blue-600에서 bg-blue-700으로 변경했다.
@@ -100,9 +98,8 @@ lighthouse 접근성 점수는 모든 접근성 항목의 가중 평균으로, �
 
 - connecting 상태
 
-|   |   |
-|---|---|
 |![image](https://github.com/user-attachments/assets/4aee28d3-bab9-42df-ad99-e85085b78e9a)|![image](https://github.com/user-attachments/assets/33e9c4c1-b51a-4984-a84d-e88b35ed97a2)|
+|---|---|
 
 connecting 상태의 노란색이 하얀 배경과 대비가 약해, 텍스트 색상을 더 진하게 변경하였다.   
   - tailwind 기준 text-amber-500에서 text-yellow-700으로 변경하였다.
@@ -112,9 +109,9 @@ connecting 상태의 노란색이 하얀 배경과 대비가 약해, 텍스트 �
 
 - connected 상태
 
-|   |   |
-|---|---|
+
 |![image](https://github.com/user-attachments/assets/562de25a-aaef-47fb-8999-e95658b2e3eb)|![image](https://github.com/user-attachments/assets/0e439218-df7b-4138-b320-1632a3995f75)|
+|---|---|
 
 연결된 상태를 나타내는 ‘connected’ 또한 하얀 배경과의 대비가 약해, 텍스트 색상을 더 진하게 변경하였다.
   - tailwind 기준 text-green-500에서 text-green-700, 옆의 동그라미도 bg-green-500에서 bg-green-700으로 변경하였다.
