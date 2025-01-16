@@ -17,6 +17,7 @@
 <details>
 <summary>lighthouse 개선</summary>
 
+- [Lighthouse란?](lighthouse란?)
 - [(1) FCP(사용하지 않는 자바스크립트 줄이기](lighthouse-개선(1)-FCP(사용하지-않는-자바스크립트-줄이기))
 - [(2) FCP(lazy loading)](lighthouse-개선(2)-FCP(lazy-loading))
 - [(3) LCP(useSuspenseQuery)](lighthouse-개선(3)-LCP(useSuspenseQuery))
