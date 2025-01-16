@@ -14,7 +14,7 @@ FCP는 **웹 페이지가 로드되기 시작한 시점부터 사용자가 처�
 | 1.8~3 | 주황색 (보통) |
 | 3초 초과 | 빨간색 (느림) |
 
-FCP는 [Lighthouse](https://www.notion.so/Lighthouse-00b752c5fb4b4a33a08b54f2c56cd99d?pvs=21)(https://www.notion.so/Lighthouse-00b752c5fb4b4a33a08b54f2c56cd99d?pvs=21)를 사용하여 측정할 수 있으며, 이번 최적화에서는 Lighthouse의 진단 항목 중 **사용하지 않는 자바스크립트 줄이기**를 적용하였습니다.
+FCP는 [Lighthouse](https://www.notion.so/Lighthouse-00b752c5fb4b4a33a08b54f2c56cd99d?pvs=21)를 사용하여 측정할 수 있으며, 이번 최적화에서는 Lighthouse의 진단 항목 중 **사용하지 않는 자바스크립트 줄이기**를 적용하였습니다.
 
 # 자바스크립트 최적화
 
