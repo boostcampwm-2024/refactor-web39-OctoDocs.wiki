@@ -107,3 +107,6 @@ container 실행에 성공한다고 안심할 수 있는 것도 아니었습니�
 container 실행에 성공하기만 하면 .env 파일이 변경되지 않는 이상 외부 환경이 container 실행에 영향을 줄 상황 자체가 거의 발생하지 않았습니다.
 
 즉 **배포 환경 구축**과 **운영 환경 측면**에서 크게 개선되었다는 것을 느낄 수 있었습니다.
+
+# PR
+https://github.com/boostcampwm-2024/refactor-web39-OctoDocs/pull/29
