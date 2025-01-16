@@ -156,3 +156,94 @@ redis transaction이 EXEC 된다면 자연스럽게 watch를 사용한 모니터
 redis에 1000개 page를 넣고 스케줄러가 migrate를 진행했을 때의 속도입니다.
 
 먼저 redis 분산 lock을 사용했을 때입니다.
+```
+backend:dev: [Nest] 172  - 01/16/2025, 3:39:50 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:39:50 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:39:50 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:39:50 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:39:50 AM     LOG [TasksService] 실행 시간 : 0.7971999099999957초
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:00 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:01 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:01 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:01 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:01 AM     LOG [TasksService] 실행 시간 : 1.0430806220000013초
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:10 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:10 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:10 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:10 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:10 AM     LOG [TasksService] 실행 시간 : 0.7559004180000047초
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:20 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:20 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:20 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:20 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:20 AM     LOG [TasksService] 실행 시간 : 0.6894285239999881초
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:30 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:31 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:31 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:31 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:31 AM     LOG [TasksService] 실행 시간 : 1.0472734700000002초
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:40 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:41 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:41 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:41 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:40:41 AM     LOG [TasksService] 실행 시간 : 1.0676237879999972초
+backend:dev: [Nest] 172  - 01/16/2025, 3:41:20 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:41:21 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:41:21 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:41:21 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:41:21 AM     LOG [TasksService] 실행 시간 : 1.3261687099999981초
+backend:dev: [Nest] 172  - 01/16/2025, 3:42:10 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 172  - 01/16/2025, 3:42:10 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:42:10 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 172  - 01/16/2025, 3:42:10 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 172  - 01/16/2025, 3:42:10 AM     LOG [TasksService] 실행 시간 : 0.9570084919999936초
+```
+평균 시간 : 9537ms
+
+다음은 낙관적 lock을 사용했을 때입니다.
+
+```
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:00 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:00 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:00 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:00 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:00 AM     LOG [TasksService] 실행 시간 : 0.6592435100000003초
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:10 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:10 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:10 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:10 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:10 AM     LOG [TasksService] 실행 시간 : 0.9697250730000087초
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:20 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:20 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:20 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:20 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:20 AM     LOG [TasksService] 실행 시간 : 0.7115303379999823초
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:30 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:30 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:30 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:30 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:30 AM     LOG [TasksService] 실행 시간 : 0.742726290999999초
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:40 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:41 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:41 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:41 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:41 AM     LOG [TasksService] 실행 시간 : 1.0181726379999891초
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:50 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:50 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:50 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:50 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:57:50 AM     LOG [TasksService] 실행 시간 : 0.6968618019999704초
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:00 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:00 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:00 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:00 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:00 AM     LOG [TasksService] 실행 시간 : 0.6486756690000184초
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:10 AM     LOG [TasksService] 스케줄러 시작
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:10 AM     LOG [TasksService] 총 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:10 AM     LOG [TasksService] 성공 개수 : 1000개
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:10 AM     LOG [TasksService] 실패 개수 : 0개
+backend:dev: [Nest] 260  - 01/16/2025, 3:58:10 AM     LOG [TasksService] 실행 시간 : 0.6107508379999781초
+```
+평균 시간 : 7512ms
+
+9537ms에서 7512ms로 줄어든 모습을 확인할 수 있습니다.
