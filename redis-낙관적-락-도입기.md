@@ -83,7 +83,7 @@ redis에서는 트랜잭션을 시작하기 전에 watch 명령어를 통해 특
 # 해결 방안
 낙관적 lock을 적용하는 방법은 굉장히 간단합니다.
 
-migrate 함수를 시작할 때 watch를 통해 작업을 진행하는 key를 모니터링 하면 됩니다.
+redis 트랜잭션을 시작하기 전에 watch를 통해 작업을 진행하는 key를 모니터링 하면 됩니다.
 
 ```ts
   async migratePage(key: string) {
