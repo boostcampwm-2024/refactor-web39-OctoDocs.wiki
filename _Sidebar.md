@@ -15,7 +15,7 @@
 [[docker 이미지 최적화]] <br>
 [[docker 배포 환경 최적화]] <br>
 <details>
-<summary>lighthouse 개선</summary>
+<summary>💡lighthouse 개선</summary>
 
 - [Lighthouse란?](lighthouse란?)
 - [(1) FCP(사용하지 않는 자바스크립트 줄이기](lighthouse-개선(1)-FCP(사용하지-않는-자바스크립트-줄이기))
