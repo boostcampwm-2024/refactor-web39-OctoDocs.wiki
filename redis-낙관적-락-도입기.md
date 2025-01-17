@@ -247,3 +247,6 @@ backend:dev: [Nest] 260  - 01/16/2025, 3:58:10 AM     LOG [TasksService] 실행 
 평균 시간 : 7512ms
 
 9537ms에서 7512ms로 줄어든 모습을 확인할 수 있습니다.
+
+# PR
+https://github.com/boostcampwm-2024/refactor-web39-OctoDocs/pull/41
