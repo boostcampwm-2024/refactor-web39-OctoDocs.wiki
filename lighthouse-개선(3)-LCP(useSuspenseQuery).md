@@ -63,4 +63,4 @@ LCP 요소에 Suspense 적용 전과 후, 개발 환경에서 lighthouse를 측�
 
 **레퍼런스**
 
-[[Largest Contentful Paint(LCP)](https://web.dev/articles/lcp?hl=ko)](https://web.dev/articles/lcp?hl=ko)
+[Largest Contentful Paint(LCP)](https://web.dev/articles/lcp?hl=ko)
