@@ -110,7 +110,7 @@ docker는 이미지를 만들 때 단일 스냅샷을 만들지 않고 여러 �
 
 저희는 이러한 이미지 layer의 특성을 이용하여 두 마리 토끼를 잡을 수 있었습니다.
 
-# 해결 방안
+# 해결 방안 1 - 이미지 간 패키지 설치 레이어 공유
 
 <img width=500px src="https://github.com/user-attachments/assets/eb021e9c-a168-4eb3-8271-ea89365c080b">
 
@@ -199,9 +199,27 @@ CMD ["yarn", "start:prod"]
 
 이제 이미지를 빌드할 때 패키지를 설치하여 패키지 설치 과정으로 인해 배포가 실패하는 현상을 방지할 수 있었고 패키지가 설치된 layer를 공유하여 용량 문제도 해결할 수 있었습니다.
 
+# 해결 방안 2 - 필요 없는 yarn cache 삭제
+
+이미지 빌드 환경에서 패키지를 모두 설치하기 때문에 yarn cache는 필요하지 않습니다.
+
+yarn install 패키지 설치 레이어에서 yarn cache를 삭제하여 용량을 확보할 수 있습니다.
+
+여기서 중요한 점은 캐시 삭제를 패키지 설치와 같은 레이어에서 실행해야 한다는 점입니다.
+
+```ts
+RUN yarn install --check-files && yarn cache clean
+```
+
+만약 아래처럼 분리한다면 패키지 설치 레이어에는 캐시 정보가 그대로 남아있기 때문에 용량 확보에 큰 도움이 되지 않습니다.
+```ts
+RUN yarn install --check-files  
+RUN yarn cache clean
+```
+
 # 결과
 
-### 용량 확보
+### 패키지 레이어 공유 후 용량 확보
 
 **<기존 용량>**
 
@@ -224,8 +242,32 @@ Containers      6         0         6.594MB   6.594MB (100%)
 Local Volumes   2         2         48.2MB    0B (0%)
 Build Cache     36        0         4.564kB   4.564kB
 ```
-
 이미지 용량을 4.5GB에서 2.5GB로 줄일 수 있었습니다.
+
+### yarn cache 삭제 후 용량 확보
+
+**<기존 용량>**
+
+```python
+root@pub-server:~/octodocs# docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         6         2.547GB   2.116GB (83%)
+Containers      6         0         6.594MB   6.594MB (100%)
+Local Volumes   2         2         48.2MB    0B (0%)
+Build Cache     36        0         4.564kB   4.564kB
+```
+
+**<개선 후 용량>**
+
+```python
+root@pub-server:~/octodocs# docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         6         1.189GB   758.1MB (63%)
+Containers      6         2         6.595MB   6.595MB (99%)
+Local Volumes   3         2         48.48MB   88B (0%)
+Build Cache     35        0         1.095MB   1.095MB
+```
+이미지 용량을 2.5GB에서 1.1GB까지 줄일 수 있었습니다.
 
 # PR
 https://github.com/boostcampwm-2024/refactor-web39-OctoDocs/pull/29
