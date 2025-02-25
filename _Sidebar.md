@@ -4,7 +4,7 @@
 [[docker 자동 배포 파이프라인 시간 단축]] <br>
 [[redis 낙관적 락 도입기]] <br>
 [[불필요한 리렌더링 개선]] <br>
-[[]]
+
 <details>
 <summary>💡lighthouse 개선</summary>
 
